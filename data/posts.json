@@ -1,0 +1,20 @@
+[
+  {
+    "slug": "why-google-ai-mode-drops-page-1-sites",
+    "title": "Why Google AI Mode Drops Page-1 Websites (And How to Fix It)",
+    "date": "2026-12-21",
+    "readTime": "4 min read",
+    "category": "AI Search",
+    "excerpt": "Ranking #2 on Google no longer guarantees clicks. Here is the exact 3-part gap causing AI Mode and ChatGPT to recommend competitors instead of you.",
+    "contentHtml": "<p>For years, getting onto page one of Google meant steady inquiries. That rule has quietly shifted.</p><p>With <strong>Google AI Mode</strong>, ChatGPT Search, and Perplexity answering buyers directly at the top of the screen, prospects often shortlist 2–3 brands without ever clicking a single website.</p><h2>1. Your page explains concepts instead of answering buyers</h2><p>Most service pages read like textbook definitions. AI engines already know what your industry does—they want clear proof of <strong>who you serve, what you fix, where you operate, and why buyers trust you</strong>.</p><h2>2. Search and AI bots cannot read your best proof</h2><p>If pricing guides, specs, or case studies are buried inside PDFs or heavy JavaScript widgets, modern crawlers skip right past them. Move your key facts into clean, scannable HTML.</p><h2>3. Missing structured signals</h2><p>Connecting your brand, services, FAQs, and verified social profiles with clean schema helps Google and AI tools recommend your name with confidence instead of guessing.</p><h2>What to do this week</h2><p>Start by running the <strong>free 10-minute diagnostic kit</strong> on the Build With Babu home page. Test your top 10 buyer questions inside ChatGPT and Google AI Mode, fix the first 3 blockers, and re-check in 30 days.</p>"
+  },
+  {
+    "slug": "10-minute-ai-search-audit-checklist",
+    "title": "The 10-Minute AI Search Audit Every Founder Can Run Today",
+    "date": "2026-12-18",
+    "readTime": "3 min read",
+    "category": "SEO Guide",
+    "excerpt": "Before hiring an SEO agency or approving a redesign, check these 5 quick signals to see whether AI tools actually understand and trust your business.",
+    "contentHtml": "<p>You don't need expensive software to spot why your website is invisible in AI search. Run these 5 checks in 10 minutes:</p><h2>1. Ask AI who is best in your category</h2><p>Open ChatGPT, Gemini, and Perplexity in a fresh chat. Ask the exact question a ready-to-buy customer would ask. If your competitors show up and you don't, you have a citation gap.</p><h2>2. Check your robots.txt file</h2><p>Visit <code>yourdomain.com/robots.txt</code>. Make sure you are not accidentally blocking <code>GPTBot</code>, <code>OAI-SearchBot</code>, or <code>PerplexityBot</code>.</p><h2>3. Pass the 5-second homepage test</h2><p>Open your site on mobile. Can a stranger tell <strong>who you help, what problem you solve, and what to do next</strong> in 5 seconds?</p><h2>4. Connect your brand profiles</h2><p>Link your LinkedIn, GitHub, YouTube, X, Instagram, and Telegram consistently from your site footer so Google sees one trustworthy brand entity.</p><h2>5. Replace vague claims with real proof</h2><p>Swap generic slogans for recognizable client outcomes, real certifications, and clear before-and-after results.</p>"
+  }
+]
