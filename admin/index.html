@@ -101,6 +101,10 @@
           </div>
         </div>
         <div>
+          <label class="block text-[11px] font-semibold text-slate-400 mb-1">Cover Image Path or URL</label>
+          <input id="pImage" placeholder="assets/hero-ai-search.jpg or https://..." class="w-full rounded-xl px-3 py-2 text-xs" />
+        </div>
+        <div>
           <label class="block text-[11px] font-semibold text-slate-400 mb-1">Short Excerpt (shown on blog cards)</label>
           <textarea id="pExcerpt" rows="2" placeholder="One clear sentence explaining why a founder should read this..." class="w-full rounded-xl px-3 py-2 text-xs"></textarea>
         </div>
@@ -354,13 +358,14 @@
       document.getElementById('pCat').value = p.category;
       document.getElementById('pDate').value = p.date;
       document.getElementById('pRead').value = p.readTime;
+      document.getElementById('pImage').value = p.image || '';
       document.getElementById('pExcerpt').value = p.excerpt;
       setArticleHtml(p.contentHtml);
     }
 
     function clearPostForm() {
       editingIndex = -1;
-      ['pTitle', 'pSlug', 'pExcerpt', 'pBody'].forEach(id => document.getElementById(id).value = '');
+      ['pTitle', 'pSlug', 'pImage', 'pExcerpt', 'pBody'].forEach(id => document.getElementById(id).value = '');
       setArticleHtml('');
       document.getElementById('pCat').value = 'AI Search';
       document.getElementById('pRead').value = '4 min read';
@@ -374,6 +379,7 @@
         date: document.getElementById('pDate').value.trim(),
         readTime: document.getElementById('pRead').value.trim(),
         category: document.getElementById('pCat').value.trim(),
+        image: document.getElementById('pImage').value.trim(),
         excerpt: document.getElementById('pExcerpt').value.trim(),
         contentHtml: getArticleHtml()
       };

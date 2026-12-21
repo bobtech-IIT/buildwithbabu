@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Blog | Build With Babu — AI Search &amp; Technical SEO Insights</title>
-  <meta name="description" content="Plain-English guides on Google AI Mode, ChatGPT recommendations, Technical SEO, and turning websites into inbound growth engines." />
+  <title>Blog | Build With Babu — AI Search, Technical SEO &amp; Growth Insights</title>
+  <meta name="description" content="Plain-English guides grounded in real field experience: Google AI Mode, ChatGPT recommendations, Technical SEO, CRO, GA4, and GTM strategies for founders and MSMEs." />
   <link rel="icon" type="image/svg+xml" href="../assets/brand/favicon.svg" />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -25,11 +25,16 @@
   </script>
   <style>
     html, body { background: #060B16; color: #F1F5F9; overflow-x: hidden; }
-    .article-body h2 { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 1.4rem; color: #fff; margin: 1.6rem 0 0.65rem; }
-    .article-body p { color: #CBD5E1; line-height: 1.78; margin-bottom: 1rem; font-size: 1rem; }
+    .article-body h2 { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 1.45rem; color: #fff; margin: 1.9rem 0 0.7rem; line-height: 1.25; }
+    .article-body h3 { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 1.15rem; color: #6EE7B7; margin: 1.3rem 0 0.45rem; }
+    .article-body p { color: #CBD5E1; line-height: 1.8; margin-bottom: 1.05rem; font-size: 1rem; }
     .article-body strong { color: #fff; }
-    .article-body code { background: #111C31; color: #6EE7B7; padding: 0.15rem 0.4rem; border-radius: 0.35rem; font-family: 'JetBrains Mono', monospace; font-size: 0.88em; }
-    .article-body ul { list-style: disc; padding-left: 1.4rem; margin-bottom: 1rem; color: #CBD5E1; line-height: 1.75; }
+    .article-body code { background: #111C31; color: #6EE7B7; padding: 0.15rem 0.42rem; border-radius: 0.35rem; font-family: 'JetBrains Mono', monospace; font-size: 0.87em; }
+    .article-body ul, .article-body ol { padding-left: 1.4rem; margin-bottom: 1.1rem; color: #CBD5E1; line-height: 1.78; }
+    .article-body ul { list-style: disc; }
+    .article-body ol { list-style: decimal; }
+    .article-body li { margin-bottom: 0.45rem; }
+    .article-body blockquote { border-left: 3px solid #10B981; padding: 0.75rem 1.25rem; margin: 1.25rem 0; background: rgba(16,185,129,0.08); border-radius: 0 0.75rem 0.75rem 0; color: #E2E8F0; font-style: italic; }
     .article-body a { color: #34D399; text-decoration: underline; }
     .focus-ring:focus-visible { outline: 2px solid #22D3EE; outline-offset: 2px; }
   </style>
@@ -66,14 +71,17 @@
   <main class="flex-1 pt-28 pb-16 max-w-6xl w-full mx-auto px-4 sm:px-6">
     <!-- INDEX VIEW -->
     <section id="listView">
-      <div class="mb-10">
-        <div class="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.18em] text-emerald-400">
-          <span class="w-5 h-0.5 rounded-full bg-emerald-400"></span> Plain-English Playbooks
+      <div class="flex flex-wrap items-end justify-between gap-4 mb-8">
+        <div>
+          <div class="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.18em] text-emerald-400">
+            <span class="w-5 h-0.5 rounded-full bg-emerald-400"></span> E-E-A-T Field Guides
+          </div>
+          <h1 class="mt-3 font-display font-extrabold text-3xl sm:text-5xl text-white tracking-tight">Build With Babu Blog</h1>
+          <p class="mt-3 text-slate-300 text-sm sm:text-base max-w-2xl">Actionable playbooks on Google AI Mode, ChatGPT citations, Technical SEO, conversion clarity, and scaling startups &amp; MSMEs.</p>
         </div>
-        <h1 class="mt-3 font-display font-extrabold text-3xl sm:text-5xl text-white tracking-tight">Build With Babu Blog</h1>
-        <p class="mt-3 text-slate-300 text-sm sm:text-base max-w-2xl">Actionable notes on getting found in Google AI Mode, ChatGPT, and Perplexity—written for founders and marketers, zero fluff.</p>
+        <div id="catFilters" class="flex flex-wrap gap-2"></div>
       </div>
-      <div id="postsGrid" class="grid md:grid-cols-2 gap-5"></div>
+      <div id="postsGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
     </section>
 
     <!-- ARTICLE VIEW -->
@@ -81,16 +89,32 @@
       <a href="./" class="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-300 hover:text-emerald-200 mb-6">
         ← Back to all articles
       </a>
-      <div class="rounded-3xl border border-white/10 bg-[#0C1425] p-6 sm:p-10">
-        <div id="articleMeta" class="flex flex-wrap items-center gap-3 text-xs text-slate-400 mb-4"></div>
-        <h1 id="articleTitle" class="font-display font-extrabold text-2xl sm:text-4xl text-white leading-tight mb-6"></h1>
-        <div id="articleContent" class="article-body"></div>
-        <div class="mt-10 pt-6 border-t border-slate-800 flex flex-wrap items-center justify-between gap-4">
-          <div>
-            <div class="font-display font-bold text-sm text-white">Want to check your own site?</div>
-            <div class="text-xs text-slate-400 mt-0.5">Run the free 10-minute AI Search audit kit.</div>
+      <div class="rounded-3xl border border-white/10 bg-[#0C1425] overflow-hidden shadow-2xl">
+        <div id="articleHeroWrap" class="hidden aspect-[16/9] w-full overflow-hidden bg-[#080F1D] border-b border-slate-800">
+          <img id="articleHeroImg" src="" alt="" class="w-full h-full object-cover" />
+        </div>
+        <div class="p-6 sm:p-10">
+          <div id="articleMeta" class="flex flex-wrap items-center gap-3 text-xs text-slate-400 mb-4"></div>
+          <h1 id="articleTitle" class="font-display font-extrabold text-2xl sm:text-4xl text-white leading-tight mb-6"></h1>
+          <div id="articleContent" class="article-body"></div>
+
+          <!-- E-E-A-T Author Box -->
+          <div class="mt-10 pt-6 border-t border-slate-800 flex flex-col sm:flex-row items-start sm:items-center gap-4">
+            <img src="../assets/babu-headshot.jpg" alt="Babu — SEO &amp; AI Search Strategist" class="w-16 h-16 rounded-2xl object-cover object-top border border-emerald-400/40 shrink-0" />
+            <div class="flex-1">
+              <div class="font-display font-bold text-sm text-white">Written by Babu <span class="text-emerald-400 font-semibold">· Build With Babu</span></div>
+              <p class="text-xs text-slate-300 mt-1 leading-relaxed">Helped 300+ startups &amp; MSMEs grow online and worked on digital initiatives for Philips, Godrej, Blue Star, Panasonic, IFB &amp; international brands. Certified by Semrush Academy (u9cmxbu2bbi6) &amp; GA4.</p>
+            </div>
+            <a href="https://www.linkedin.com/in/buildwithbabu/" target="_blank" rel="noopener noreferrer" class="shrink-0 px-4 py-2 rounded-xl bg-[#0A66C2] hover:bg-[#004182] text-white font-bold text-xs transition-colors">LinkedIn →</a>
           </div>
-          <a href="../#vault" class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs transition-colors">Get Free Audit Kit →</a>
+
+          <div class="mt-6 rounded-2xl border border-emerald-500/30 bg-emerald-500/10 p-5 flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <div class="font-display font-bold text-sm text-white">Want to check your own site?</div>
+              <div class="text-xs text-emerald-100/80 mt-0.5">Download the free 10-minute AI Search Audit Kit &amp; GTM template.</div>
+            </div>
+            <a href="../#vault" class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs transition-colors">Get Free Audit Kit →</a>
+          </div>
         </div>
       </div>
     </article>
@@ -114,36 +138,97 @@
       email: { label: 'Email', svg: '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>' }
     };
 
+    let allPosts = [];
+
+    function imgSrc(url) {
+      if (!url) return '../assets/hero-ai-search.jpg';
+      if (url.startsWith('http') || url.startsWith('../')) return url;
+      return '../' + url.replace(/^\/+/, '');
+    }
+
+    function renderGrid(cat = 'All') {
+      const list = cat === 'All' ? allPosts : allPosts.filter(p => p.category === cat);
+      document.getElementById('postsGrid').innerHTML = list.map(p => `
+        <a href="?post=${encodeURIComponent(p.slug)}" class="group rounded-2xl border border-slate-800 bg-[#0C1425] overflow-hidden flex flex-col justify-between hover:border-emerald-400/50 transition-colors">
+          <div>
+            <div class="aspect-[16/9] w-full overflow-hidden bg-[#080F1D] border-b border-slate-800/80">
+              <img src="${imgSrc(p.image)}" alt="${p.title}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+            </div>
+            <div class="p-5">
+              <div class="flex items-center justify-between gap-2 text-[10.5px] mb-2.5">
+                <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 font-bold uppercase">${p.category}</span>
+                <span class="text-slate-400">${p.readTime}</span>
+              </div>
+              <h2 class="font-display font-bold text-base text-white group-hover:text-emerald-300 transition-colors leading-snug">${p.title}</h2>
+              <p class="mt-2 text-xs text-slate-300 leading-relaxed">${p.excerpt}</p>
+            </div>
+          </div>
+          <div class="px-5 pb-5 flex items-center justify-between text-xs">
+            <span class="text-slate-500">${p.date}</span>
+            <span class="font-bold text-emerald-400">Read →</span>
+          </div>
+        </a>`).join('');
+    }
+
+    function renderFilters() {
+      const cats = ['All', ...new Set(allPosts.map(p => p.category))];
+      const box = document.getElementById('catFilters');
+      box.innerHTML = cats.map((c, i) => `<button type="button" onclick="selectCat('${c.replace(/'/g, "\\'")}', this)" class="cat-btn px-3 py-1.5 rounded-lg text-xs ${i === 0 ? 'font-bold bg-emerald-500 text-slate-950' : 'font-semibold bg-slate-900 border border-slate-700 text-slate-300 hover:border-emerald-400'}">${c}</button>`).join('');
+    }
+
+    function selectCat(cat, btn) {
+      document.querySelectorAll('.cat-btn').forEach(b => {
+        b.className = 'cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 border border-slate-700 text-slate-300 hover:border-emerald-400';
+      });
+      if (btn) btn.className = 'cat-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-500 text-slate-950';
+      renderGrid(cat);
+    }
+
+    function injectBlogSchema(post) {
+      const script = document.createElement('script');
+      script.type = 'application/ld+json';
+      script.textContent = JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        "headline": post.title,
+        "description": post.metaDescription || post.excerpt,
+        "datePublished": post.date,
+        "dateModified": post.date,
+        "author": { "@type": "Person", "name": "Babu", "url": "https://www.linkedin.com/in/buildwithbabu/" },
+        "publisher": { "@type": "Organization", "name": "Build With Babu" }
+      });
+      document.head.appendChild(script);
+    }
+
     async function loadBlog() {
       const params = new URLSearchParams(window.location.search);
       const slug = params.get('post');
       try {
         const res = await fetch('../data/posts.json', { cache: 'no-store' });
-        const posts = await res.json();
+        allPosts = await res.json();
         if (slug) {
-          const post = posts.find(p => p.slug === slug);
+          const post = allPosts.find(p => p.slug === slug);
           if (post) {
             document.title = post.title + ' | Build With Babu';
+            const metaDesc = document.querySelector('meta[name="description"]');
+            if (metaDesc) metaDesc.setAttribute('content', post.metaDescription || post.excerpt);
+            injectBlogSchema(post);
             document.getElementById('listView').classList.add('hidden');
             document.getElementById('articleView').classList.remove('hidden');
+            if (post.image) {
+              document.getElementById('articleHeroWrap').classList.remove('hidden');
+              const im = document.getElementById('articleHeroImg');
+              im.src = imgSrc(post.image);
+              im.alt = post.title;
+            }
             document.getElementById('articleMeta').innerHTML = `<span class="px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 font-bold uppercase text-[10px]">${post.category}</span><span>${post.date}</span><span>·</span><span>${post.readTime}</span>`;
             document.getElementById('articleTitle').textContent = post.title;
             document.getElementById('articleContent').innerHTML = post.contentHtml;
             return;
           }
         }
-        document.getElementById('postsGrid').innerHTML = posts.map(p => `
-          <a href="?post=${encodeURIComponent(p.slug)}" class="group rounded-2xl border border-slate-800 bg-[#0C1425] p-6 flex flex-col justify-between hover:border-emerald-400/50 transition-colors">
-            <div>
-              <div class="flex items-center justify-between text-[11px] mb-3">
-                <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 font-bold uppercase">${p.category}</span>
-                <span class="text-slate-400">${p.date} · ${p.readTime}</span>
-              </div>
-              <h2 class="font-display font-bold text-lg text-white group-hover:text-emerald-300 transition-colors leading-snug">${p.title}</h2>
-              <p class="mt-2.5 text-sm text-slate-300 leading-relaxed">${p.excerpt}</p>
-            </div>
-            <div class="mt-5 text-xs font-bold text-emerald-400">Read article →</div>
-          </a>`).join('');
+        renderFilters();
+        renderGrid('All');
       } catch (e) {
         document.getElementById('postsGrid').innerHTML = '<p class="text-slate-400 text-sm">Could not load posts.</p>';
       }
