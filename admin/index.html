@@ -7,12 +7,25 @@
   <title>Admin Studio | Build With Babu</title>
   <link rel="icon" type="image/svg+xml" href="../assets/brand/favicon.svg" />
   <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdn.jsdelivr.net/npm/quill@2.0.2/dist/quill.snow.css" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/quill@2.0.2/dist/quill.js"></script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
   <style>
     body { background: #060B16; color: #F1F5F9; font-family: 'Inter', system-ui, sans-serif; }
     .font-display { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; }
     input, textarea, select { background: #0F172A; border: 1px solid #334155; color: #F8FAFC; }
     input:focus, textarea:focus, select:focus { outline: none; border-color: #10B981; }
+    .ql-toolbar.ql-snow { background: #111C31; border-color: #334155; border-radius: 0.75rem 0.75rem 0 0; }
+    .ql-container.ql-snow { background: #0F172A; border-color: #334155; border-radius: 0 0 0.75rem 0.75rem; min-height: 260px; color: #F1F5F9; font-family: 'Inter', system-ui, sans-serif; font-size: 0.875rem; }
+    .ql-editor.ql-blank::before { color: #64748B; font-style: normal; }
+    .ql-snow .ql-stroke { stroke: #CBD5E1; }
+    .ql-snow .ql-fill { fill: #CBD5E1; }
+    .ql-snow .ql-picker { color: #CBD5E1; }
+    .ql-snow .ql-picker-options { background: #111C31; border-color: #334155; }
+    .ql-snow button:hover .ql-stroke, .ql-snow .ql-active .ql-stroke { stroke: #34D399; }
+    .ql-snow button:hover .ql-fill, .ql-snow .ql-active .ql-fill { fill: #34D399; }
+    .ql-editor h2 { font-size: 1.25rem; font-weight: 800; color: #fff; margin: 1rem 0 0.4rem; }
+    .ql-editor p { margin-bottom: 0.6rem; line-height: 1.65; }
   </style>
 </head>
 <body class="min-h-screen antialiased pb-20">
@@ -92,8 +105,17 @@
           <textarea id="pExcerpt" rows="2" placeholder="One clear sentence explaining why a founder should read this..." class="w-full rounded-xl px-3 py-2 text-xs"></textarea>
         </div>
         <div>
-          <label class="block text-[11px] font-semibold text-slate-400 mb-1">Article Content (supports clean HTML like &lt;p&gt;, &lt;h2&gt;, &lt;strong&gt;, &lt;ul&gt;)</label>
-          <textarea id="pBody" rows="9" placeholder="<p>Start with a simple hook...</p>&#10;<h2>Key Point</h2>&#10;<p>Explain clearly with zero fluff.</p>" class="w-full rounded-xl px-3 py-2 text-xs font-mono"></textarea>
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+            <label class="text-[11px] font-semibold text-slate-400">Article Content (Paste from Docs, ChatGPT, Notion or Word)</label>
+            <div class="flex items-center gap-1.5">
+              <button type="button" onclick="autoFormatArticle()" class="px-2.5 py-1 rounded-lg bg-cyan-500/15 hover:bg-cyan-500/30 border border-cyan-400/40 text-cyan-300 font-bold text-[11px]">Auto-Format</button>
+              <button type="button" id="toggleHtmlBtn" onclick="toggleEditorMode()" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 font-semibold text-[11px]">Raw HTML</button>
+            </div>
+          </div>
+          <div id="quillWrap">
+            <div id="quillEditor"></div>
+          </div>
+          <textarea id="pBody" rows="10" placeholder="<p>Start with a simple hook...</p>" class="hidden w-full rounded-xl px-3 py-2 text-xs font-mono"></textarea>
         </div>
         <div class="flex flex-wrap gap-2 pt-2">
           <button onclick="savePost()" class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs">Save &amp; Publish to GitHub</button>
@@ -130,6 +152,103 @@
     let posts = [];
     let config = { brandName: 'Build With Babu', siteUrl: 'https://bobtech-iit.github.io/buildwithbabu/', socials: {} };
     let editingIndex = -1;
+    let editorMode = 'visual';
+    let quill = null;
+
+    function initEditor() {
+      if (quill || typeof Quill === 'undefined') return;
+      quill = new Quill('#quillEditor', {
+        theme: 'snow',
+        placeholder: 'Paste your article from ChatGPT, Google Docs, Notion, or Word — then click Auto-Format...',
+        modules: {
+          toolbar: [
+            [{ header: [2, 3, false] }],
+            ['bold', 'italic', 'underline', 'code'],
+            [{ list: 'ordered' }, { list: 'bullet' }],
+            ['blockquote', 'link', 'clean']
+          ]
+        }
+      });
+    }
+
+    function getArticleHtml() {
+      if (editorMode === 'html' || !quill) return document.getElementById('pBody').value.trim();
+      return cleanHtml(quill.root.innerHTML);
+    }
+
+    function setArticleHtml(html) {
+      document.getElementById('pBody').value = html || '';
+      if (quill) {
+        quill.root.innerHTML = html || '';
+      }
+    }
+
+    function toggleEditorMode() {
+      const wrap = document.getElementById('quillWrap');
+      const raw = document.getElementById('pBody');
+      const btn = document.getElementById('toggleHtmlBtn');
+      if (editorMode === 'visual') {
+        raw.value = cleanHtml(quill ? quill.root.innerHTML : '');
+        wrap.classList.add('hidden');
+        raw.classList.remove('hidden');
+        btn.textContent = 'Visual Editor';
+        editorMode = 'html';
+      } else {
+        if (quill) quill.root.innerHTML = raw.value;
+        raw.classList.add('hidden');
+        wrap.classList.remove('hidden');
+        btn.textContent = 'Raw HTML';
+        editorMode = 'visual';
+      }
+    }
+
+    function cleanHtml(dirty) {
+      const tmp = document.createElement('div');
+      tmp.innerHTML = dirty || '';
+      // Remove messy inline styles/classes/empty wrappers from Word/Docs/ChatGPT
+      tmp.querySelectorAll('*').forEach(el => {
+        el.removeAttribute('style');
+        el.removeAttribute('class');
+        el.removeAttribute('dir');
+        if (['SPAN', 'FONT'].includes(el.tagName)) {
+          el.replaceWith(...el.childNodes);
+        }
+      });
+      // Remove empty paragraphs
+      tmp.querySelectorAll('p').forEach(p => {
+        if (!p.textContent.trim() && !p.querySelector('img,br')) p.remove();
+      });
+      return tmp.innerHTML.trim();
+    }
+
+    function autoFormatArticle() {
+      let html = getArticleHtml();
+      // If user pasted plain text with ## / # or numbered headings / bullets
+      const tmp = document.createElement('div');
+      tmp.innerHTML = html;
+      const nodes = Array.from(tmp.children);
+      nodes.forEach(el => {
+        if (el.tagName === 'P') {
+          const t = el.textContent.trim();
+          if (/^#{2,3}\s+/.test(t)) {
+            const h = document.createElement('h2');
+            h.textContent = t.replace(/^#{2,3}\s+/, '');
+            el.replaceWith(h);
+          } else if (/^#\s+/.test(t)) {
+            const h = document.createElement('h2');
+            h.textContent = t.replace(/^#\s+/, '');
+            el.replaceWith(h);
+          } else if (/^\d+\.\s+[A-Z].{3,70}$/.test(t) && t.length < 75) {
+            const h = document.createElement('h2');
+            h.textContent = t;
+            el.replaceWith(h);
+          }
+        }
+      });
+      const cleaned = cleanHtml(tmp.innerHTML);
+      setArticleHtml(cleaned);
+      status('Auto-formatted! Headings, spacing, and messy paste styles cleaned.', true);
+    }
 
     function status(msg, ok = true) {
       const el = document.getElementById('statusBar');
@@ -236,12 +355,13 @@
       document.getElementById('pDate').value = p.date;
       document.getElementById('pRead').value = p.readTime;
       document.getElementById('pExcerpt').value = p.excerpt;
-      document.getElementById('pBody').value = p.contentHtml;
+      setArticleHtml(p.contentHtml);
     }
 
     function clearPostForm() {
       editingIndex = -1;
       ['pTitle', 'pSlug', 'pExcerpt', 'pBody'].forEach(id => document.getElementById(id).value = '');
+      setArticleHtml('');
       document.getElementById('pCat').value = 'AI Search';
       document.getElementById('pRead').value = '4 min read';
       document.getElementById('pDate').value = new Date().toISOString().slice(0, 10);
@@ -255,7 +375,7 @@
         readTime: document.getElementById('pRead').value.trim(),
         category: document.getElementById('pCat').value.trim(),
         excerpt: document.getElementById('pExcerpt').value.trim(),
-        contentHtml: document.getElementById('pBody').value.trim()
+        contentHtml: getArticleHtml()
       };
       if (!post.slug || !post.title || !post.contentHtml) return status('Title, slug, and content are required.', false);
       if (editingIndex >= 0) posts[editingIndex] = post;
@@ -284,6 +404,7 @@
       await ghPutJson('data/site-config.json', config, 'Update social media links');
     }
 
+    initEditor();
     loadAll();
   </script>
 </body>
