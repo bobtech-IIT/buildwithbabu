@@ -14,7 +14,11 @@
 - AI Citation & Competitor Prompt Tracker (.xlsx)
 - B2B & B2C AI Search Readiness Checklist (.pdf)
 - 10-Query AI Search Prompt Testing Protocol (.pdf)
-- 2026 SEO, AEO & GEO Visibility Playbook (.pdf)
+- 2026 SEO, AEO & GEO Playbook (.pdf)
+- Whitepaper 01: The AI Search Survival Guide 2026–2027 (.pdf)
+- Whitepaper 02: Why 80% of Service Websites Fail to Convert (.pdf)
+- Whitepaper 03: Digital Transformation for Startups & MSMEs (.pdf)
+- 30/60/90-Day GTM Launch & Growth Engine Template (.xlsx)
 
 ## Contact
 - Email: buildwithbabu@hotmail.com

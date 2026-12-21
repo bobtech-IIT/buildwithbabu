@@ -636,6 +636,79 @@
             </button>
           </div>
         </div>
+
+        <!-- Executive Whitepapers & Interactive GTM Template (4 Balanced Cards) -->
+        <div class="mt-10 pt-8 border-t border-slate-800/80">
+          <div class="flex flex-wrap items-end justify-between gap-3 mb-5">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-widest text-cyan-300">Executive Whitepapers &amp; GTM Toolkit</span>
+              <h3 class="font-display font-extrabold text-xl sm:text-2xl text-white tracking-tight mt-0.5">3 Deep-Dive Whitepapers + 1 GTM Launch Template</h3>
+            </div>
+            <span class="text-xs text-slate-400">Built for founders, CXOs &amp; growth teams · Instant download</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <!-- Whitepaper 1 -->
+            <div class="rounded-2xl border border-slate-800 bg-[#0C1425] p-5 flex flex-col justify-between hover:border-cyan-400/50 transition-colors duration-200">
+              <div>
+                <div class="flex items-center justify-between">
+                  <span class="px-2 py-0.5 rounded bg-cyan-500/15 border border-cyan-400/40 text-cyan-300 font-mono font-semibold text-[10px]">WHITEPAPER 01</span>
+                  <span class="text-[11px] text-slate-400">PDF</span>
+                </div>
+                <h4 class="mt-3 font-display font-bold text-sm text-white leading-snug">The AI Search Survival Guide (2026–2027)</h4>
+                <p class="mt-1.5 text-xs text-slate-300 leading-relaxed">How Google AI Mode, ChatGPT &amp; Perplexity choose which brands to cite—and your 90-day action plan.</p>
+              </div>
+              <button type="button" onclick="downloadWhitepaperAISurvival()" class="mt-4 w-full py-2.5 rounded-xl bg-cyan-500/15 hover:bg-cyan-400 text-cyan-200 hover:text-slate-950 border border-cyan-400/40 font-bold text-xs transition-colors cursor-pointer focus-ring">
+                Download Whitepaper
+              </button>
+            </div>
+
+            <!-- Whitepaper 2 -->
+            <div class="rounded-2xl border border-slate-800 bg-[#0C1425] p-5 flex flex-col justify-between hover:border-cyan-400/50 transition-colors duration-200">
+              <div>
+                <div class="flex items-center justify-between">
+                  <span class="px-2 py-0.5 rounded bg-cyan-500/15 border border-cyan-400/40 text-cyan-300 font-mono font-semibold text-[10px]">WHITEPAPER 02</span>
+                  <span class="text-[11px] text-slate-400">PDF</span>
+                </div>
+                <h4 class="mt-3 font-display font-bold text-sm text-white leading-snug">Why 80% of Service Websites Fail to Convert</h4>
+                <p class="mt-1.5 text-xs text-slate-300 leading-relaxed">Fix brochure copy, silent trust leaks &amp; mobile friction so visitors actually book or send an inquiry.</p>
+              </div>
+              <button type="button" onclick="downloadWhitepaperConversion()" class="mt-4 w-full py-2.5 rounded-xl bg-cyan-500/15 hover:bg-cyan-400 text-cyan-200 hover:text-slate-950 border border-cyan-400/40 font-bold text-xs transition-colors cursor-pointer focus-ring">
+                Download Whitepaper
+              </button>
+            </div>
+
+            <!-- Whitepaper 3 -->
+            <div class="rounded-2xl border border-slate-800 bg-[#0C1425] p-5 flex flex-col justify-between hover:border-cyan-400/50 transition-colors duration-200">
+              <div>
+                <div class="flex items-center justify-between">
+                  <span class="px-2 py-0.5 rounded bg-cyan-500/15 border border-cyan-400/40 text-cyan-300 font-mono font-semibold text-[10px]">WHITEPAPER 03</span>
+                  <span class="text-[11px] text-slate-400">PDF</span>
+                </div>
+                <h4 class="mt-3 font-display font-bold text-sm text-white leading-snug">Digital Transformation for Startups &amp; MSMEs</h4>
+                <p class="mt-1.5 text-xs text-slate-300 leading-relaxed">Field lessons from 300+ growth turnarounds: align web, LinkedIn, content &amp; analytics to real revenue.</p>
+              </div>
+              <button type="button" onclick="downloadWhitepaperTransformation()" class="mt-4 w-full py-2.5 rounded-xl bg-cyan-500/15 hover:bg-cyan-400 text-cyan-200 hover:text-slate-950 border border-cyan-400/40 font-bold text-xs transition-colors cursor-pointer focus-ring">
+                Download Whitepaper
+              </button>
+            </div>
+
+            <!-- GTM Template -->
+            <div class="rounded-2xl border border-amber-400/45 bg-gradient-to-b from-[#211C12] to-[#0C1425] p-5 flex flex-col justify-between hover:border-amber-300 transition-colors duration-200">
+              <div>
+                <div class="flex items-center justify-between">
+                  <span class="px-2 py-0.5 rounded bg-amber-500/20 border border-amber-400/50 text-amber-200 font-mono font-semibold text-[10px]">GTM TEMPLATE</span>
+                  <span class="text-[11px] text-amber-300 font-semibold">3 Sheets · XLSX</span>
+                </div>
+                <h4 class="mt-3 font-display font-bold text-sm text-white leading-snug">30/60/90-Day GTM Launch &amp; Growth Engine</h4>
+                <p class="mt-1.5 text-xs text-slate-200 leading-relaxed">Ready-to-use Command Center, 90-day multi-channel sprint tracker &amp; Persona × Hook messaging matrix.</p>
+              </div>
+              <button type="button" onclick="downloadGtmTemplateXlsx()" class="mt-4 w-full py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs transition-colors cursor-pointer focus-ring">
+                Download GTM .XLSX
+              </button>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -1395,6 +1468,145 @@
         ],
         'BuildWithBabu_2026_SEO_AEO_GEO_Playbook.pdf'
       );
+    }
+
+    function downloadWhitepaperAISurvival() {
+      createBrandedPdf(
+        'The AI Search Survival Guide (2026–2027)',
+        'Executive Whitepaper: Winning Citations Inside Google AI Mode, ChatGPT, Gemini & Perplexity',
+        [
+          { heading: 'Executive Summary', items: [
+            'Search has moved from "10 blue links" to synthesized answers. Buyers increasingly shortlist 2–3 brands directly inside Google AI Mode, ChatGPT Search, Gemini, and Perplexity before clicking any website.',
+            'Brands relying purely on legacy keyword blogs are experiencing silent click erosion—even while holding page-one rankings.'
+          ]},
+          { heading: '1. Why AI Engines Skip Most Business Websites', items: [
+            'Vague positioning: Brochure slogans tell LLMs nothing concrete about who you serve, your proof, or your differentiators.',
+            'Invisible evidence: Pricing context, technical specifications, and case studies trapped inside PDFs or heavy JS widgets are ignored.',
+            'Disconnected identity: Missing schema markup and unlinked social profiles reduce brand confidence during retrieval.'
+          ]},
+          { heading: '2. The 4-Layer Citation Trust Architecture', items: [
+            'Access Layer: Keep robots.txt open to GPTBot, OAI-SearchBot, PerplexityBot, ClaudeBot, and Google-Extended; maintain clean llms.txt.',
+            'Clarity Layer: Answer high-intent buyer questions directly in the first 40–60 words using plain English and HTML comparison tables.',
+            'Proof Layer: Anchor every capability with verifiable outcomes, recognizable brands, certifications, and named case metrics.',
+            'Entity Layer: Cross-link your website, LinkedIn, GitHub, YouTube, X, Instagram, and Telegram into one consistent brand graph.'
+          ]},
+          { heading: '3. Your 90-Day Transition Plan', items: [
+            'Days 1–30 (Unblock & Benchmark): Run the 10-Query Prompt Protocol across 4 AI engines, unblock bots, and fix top technical leaks.',
+            'Days 31–60 (Restructure Money Pages): Rewrite your top 5 commercial/service pages around real buyer questions and proof blocks.',
+            'Days 61–90 (Compound Authority): Publish 1 practical teardown or case proof weekly on your blog and LinkedIn to earn recurring citations.'
+          ]}
+        ],
+        'BuildWithBabu_Whitepaper_01_AI_Search_Survival_Guide.pdf'
+      );
+    }
+
+    function downloadWhitepaperConversion() {
+      createBrandedPdf(
+        'Why 80% of Service Websites Fail to Convert',
+        'Executive Whitepaper: Turning Silent Traffic into Qualified Inbound Leads',
+        [
+          { heading: 'The Hidden Leak Behind "Good Traffic"', items: [
+            'Most founders ask for more traffic when their real problem is clarity and trust on the page they already have.',
+            'If a visitor cannot answer "Who is this for, what problem do they solve, and what do I do next?" within 5 seconds, they leave.'
+          ]},
+          { heading: '1. The 4 Silent Conversion Killers', items: [
+            'Textbook copy: Pages that explain basic definitions instead of speaking directly to the buyer\'s pain and desired outcome.',
+            'Unmaintained trust signals: Broken widgets, navigation typos, outdated copyright years, or generic personal emails.',
+            'Buried proof: Hiding recognizable logos, client metrics, and certifications deep on an About page instead of beside the CTA.',
+            'High-friction forms: Asking for 9 fields on mobile when 3 fields—or a zero-gate diagnostic tool—doubles conversion intent.'
+          ]},
+          { heading: '2. The Pareto (80/20) High-Converting Page Flow', items: [
+            'Above the Fold: One crisp headline, one plain-English promise, top 3 buyer pain points, and 1 unmistakable primary CTA.',
+            'Proof Before Pitch: Real brands, before-and-after results, and verified certifications earn trust before you ever ask for a call.',
+            'Lead With Value: Offer a genuinely useful free scorecard, checklist, or teardown so prospects experience your thinking first.'
+          ]},
+          { heading: '3. 15-Minute Fix Checklist', items: [
+            'Open your homepage on a phone. Time whether a stranger understands your offer in 5 seconds.',
+            'Cut every non-essential field from your inquiry form and place one strong proof point right next to your main button.',
+            'Audit your footer, header links, and email address for outdated or amateur trust leaks.'
+          ]}
+        ],
+        'BuildWithBabu_Whitepaper_02_Why_Service_Websites_Fail_To_Convert.pdf'
+      );
+    }
+
+    function downloadWhitepaperTransformation() {
+      createBrandedPdf(
+        'Digital Transformation for Startups & MSMEs',
+        'Executive Whitepaper: Field Lessons from 300+ Digital Growth Turnarounds',
+        [
+          { heading: 'Why Digital Budgets Get Wasted', items: [
+            'Across 300+ startups and MSMEs in EduTech, Service, D2C, and B2B, the same pattern repeats: fragmented vendors, vanity dashboards, and disconnected channels.',
+            'Growth accelerates when a single commercial strategy aligns your website, LinkedIn authority, content, and measurement.'
+          ]},
+          { heading: '1. Replace Silos With One Growth System', items: [
+            'Discovery (Google + AI Search): Make sure high-intent buyers can find and understand your core offers effortlessly.',
+            'Trust (LinkedIn + Brand Assets): Turn founder expertise, case proofs, and certifications into visible authority.',
+            'Capture (Value-First Assets): Use interactive checklists, whitepapers, and clear landing pages to convert readers into warm leads.',
+            'Attribution (GA4 + Pipeline): Track real inquiries, calls, and revenue—not raw impressions or bounce-heavy traffic.'
+          ]},
+          { heading: '2. The 80/20 Prioritization Matrix', items: [
+            'Do First (High Impact, Low Effort): Fix homepage clarity, update brand profiles, unblock AI crawlers, add real proof next to CTAs.',
+            'Do Next (High Impact, Medium Effort): Rebuild top 5 revenue pages, launch a recurring LinkedIn + Blog teardown engine.',
+            'Stop Doing: Long agency lock-ins with zero ownership, publishing generic AI fluff blogs, or chasing meaningless follower spikes.'
+          ]},
+          { heading: '3. Quarterly Executive Scorecard', items: [
+            'AI Citation Share: Percentage of top 10 buyer prompts where your brand is recommended.',
+            'Qualified Inbound Rate: Share of website visitors completing a diagnostic, email brief, or call booking.',
+            'Channel Ownership: 100% ownership of your site code, analytics, content library, and lead lists from day one.'
+          ]}
+        ],
+        'BuildWithBabu_Whitepaper_03_Digital_Transformation_Startups_MSMEs.pdf'
+      );
+    }
+
+    function downloadGtmTemplateXlsx() {
+      if (typeof XLSX === 'undefined') return showToast('Excel engine loading—try again in 1s');
+      const wb = XLSX.utils.book_new();
+      const commandCenter = [
+        ['BUILD WITH BABU — 30/60/90-DAY GTM LAUNCH & GROWTH ENGINE'],
+        ['Contact: buildwithbabu@hotmail.com | LinkedIn: linkedin.com/in/buildwithbabu/'],
+        [],
+        ['Strategy Element', 'Your Input (Fill In)', 'Example / Guidance'],
+        ['Target ICP (Who buys first?)', '', 'B2B SaaS / MSME Founders (10–200 employees) losing organic leads'],
+        ['Core Pain Point Solved', '', 'Invisible on Google AI Mode & ChatGPT; stalled inbound pipeline'],
+        ['One-Line Value Proposition', '', 'We help [ICP] achieve [Outcome] without [Biggest Friction]'],
+        ['Primary Lead Magnet', '', 'Free 10-Min AI Search Audit Kit / 3-Bullet Domain Teardown'],
+        ['Primary Acquisition Channel', '', 'LinkedIn Organic + SEO/AI Search Hub + Direct Outreach'],
+        ['North-Star 90-Day Goal', '', '30 qualified inbound teardown requests / 10 active client calls'],
+        [],
+        ['Phase', 'Focus Area', 'Key Milestone', 'Target Metric'],
+        ['Days 1–30 (Foundation)', 'Clarity & Proof', 'Ship 5-second hero, brand profiles & 1 lead magnet', '100% funnel live + 1st 10 leads'],
+        ['Days 31–60 (Traction)', 'Content & Distribution', 'Publish 12 LinkedIn posts + 4 blog teardowns + 50 warm DMs', '25+ engaged buyer conversations'],
+        ['Days 61–90 (Scale)', 'Optimization & Repeatable Loop', 'Double down on winning hook/channel + case studies', 'Predictable weekly inbound pipeline']
+      ];
+      const sprint = [
+        ['Phase', 'Week', 'Channel', 'Action Item', 'Owner', 'Impact (1-5)', 'Status', 'Target KPI'],
+        ['Day 1–30', 'W1', 'Website / CRO', 'Rewrite homepage hero to pass 5-second clarity test', 'Founder', 5, 'To Do', 'Higher scroll & CTA click rate'],
+        ['Day 1–30', 'W1', 'AI Search / SEO', 'Unblock GPTBot/OAI-SearchBot in robots.txt & add llms.txt', 'Tech / SEO', 5, 'To Do', '200 OK for all AI crawlers'],
+        ['Day 1–30', 'W2', 'Brand Entity', 'Sync Logo, Bio & Links across LinkedIn, X, YouTube, IG, Telegram', 'Founder', 4, 'To Do', 'Consistent entity signals'],
+        ['Day 1–30', 'W2', 'Lead Magnet', 'Publish 1 zero-gate checklist / scorecard download', 'Marketing', 5, 'To Do', 'First 25+ downloads'],
+        ['Day 1–30', 'W3', 'LinkedIn', 'Publish 3 problem-led teardown posts linking to free kit', 'Founder', 5, 'To Do', '10+ DMs / comments'],
+        ['Day 1–30', 'W4', 'Direct Outreach', 'Send 20 personalized 3-bullet teardown offers (no pitch)', 'Founder', 5, 'To Do', '4–6 reply conversations'],
+        ['Day 31–60', 'W5', 'Blog / Content', 'Publish 2 plain-English guides answering buyer questions', 'Content', 4, 'To Do', 'Indexed + AI Overview eligible'],
+        ['Day 31–60', 'W6', 'YouTube / Video', 'Record 2 short screen-share teardown videos (2–4 min)', 'Founder', 4, 'To Do', 'Build visual trust & authority'],
+        ['Day 31–60', 'W7', 'Proof & Case Studies', 'Document 2 before-and-after client wins with metrics', 'Founder', 5, 'To Do', 'Higher close rate on calls'],
+        ['Day 31–60', 'W8', 'AI Prompt Audit', 'Re-test 10 commercial prompts across ChatGPT & Gemini', 'SEO', 4, 'To Do', 'Improved citation share'],
+        ['Day 61–90', 'W9–W10', 'Partnerships', 'Co-create 1 teardown / live session with complementary agency', 'Founder', 4, 'To Do', 'Shared warm audience'],
+        ['Day 61–90', 'W11–W12', 'Scale & Review', 'Cut low-ROI tasks, automate follow-ups & lock next 90-day plan', 'Team', 5, 'To Do', 'Repeatable pipeline engine']
+      ];
+      const messaging = [
+        ['Buyer Persona', 'Urgent Pain Point', 'Scroll-Stopping Hook', 'Proof Asset to Share', 'Low-Friction CTA'],
+        ['Startup Founder', 'Spending on SEO/ads with declining leads', 'Your website ranks on page 1—yet AI Mode is stealing your clicks.', 'Whitepaper 01: AI Search Survival Guide', 'Grab the free 10-min audit kit'],
+        ['MSME Owner', 'Confused by agency jargon & no ROI', 'Most businesses don\'t have a traffic problem. They have a trust problem.', 'Whitepaper 02: Why 80% Fail to Convert', 'Send your URL for a 3-bullet teardown'],
+        ['Head of Marketing', 'Competitors showing up in ChatGPT instead', 'Ask ChatGPT who\'s best in your space right now—is it you or your rival?', 'AI Citation & Competitor Tracker (.xlsx)', 'Benchmark your top 10 buyer prompts'],
+        ['B2B Sales Leader', 'Prospects arrive uninformed or skeptical', 'Turn your best case study into a 3-minute AI-cited asset buyers trust.', 'Whitepaper 03: Digital Transformation', 'Book a 15-min review directly']
+      ];
+      XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(commandCenter), 'GTM Command Center');
+      XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(sprint), '90-Day Channel Sprint');
+      XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(messaging), 'Messaging & Offer Matrix');
+      XLSX.writeFile(wb, 'BuildWithBabu_30_60_90_Day_GTM_Launch_Engine.xlsx');
+      showToast('Downloaded 30/60/90-Day GTM Template (.xlsx)');
     }
 
     const SOCIAL_ICONS = {
