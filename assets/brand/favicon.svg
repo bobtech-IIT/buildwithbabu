@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="Build With Babu Logo Mark">
+  <defs>
+    <linearGradient id="bwbGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#34D399"/>
+      <stop offset="52%" stop-color="#14B8A6"/>
+      <stop offset="100%" stop-color="#22D3EE"/>
+    </linearGradient>
+    <linearGradient id="bwbBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0B1528"/>
+      <stop offset="100%" stop-color="#060B16"/>
+    </linearGradient>
+  </defs>
+  <!-- Crisp rounded squircle container -->
+  <rect x="4" y="4" width="120" height="120" rx="28" fill="url(#bwbBg)" stroke="url(#bwbGrad)" stroke-width="3.5"/>
+  <!-- Architectural geometric B monogram + ascending citation spark -->
+  <path d="M38 30 H68 C83 30 92 38 92 50 C92 59 86 65 77 67 C88 69 95 76 95 86 C95 99 84 108 69 108 H38 Z" fill="none" stroke="url(#bwbGrad)" stroke-width="11" stroke-linejoin="round" stroke-linecap="round"/>
+  <line x1="38" y1="68" x2="76" y2="68" stroke="url(#bwbGrad)" stroke-width="9" stroke-linecap="round"/>
+  <!-- Signal node (represents AI citation / entity anchor) -->
+  <circle cx="98" cy="28" r="8" fill="#34D399"/>
+  <circle cx="98" cy="28" r="14" fill="none" stroke="#22D3EE" stroke-width="2.5" stroke-opacity="0.55"/>
+</svg>
